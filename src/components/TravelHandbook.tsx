@@ -9,16 +9,19 @@ import {
   ArrowRight, 
   AlertCircle, 
   CheckCircle, 
-  Car, 
+  Car,
   Heart,
   HelpCircle,
   Flame,
   Volume2,
-  Bookmark
+  Bookmark,
+  Navigation,
+  Phone,
+  MapPin
 } from "lucide-react";
 
 export default function TravelHandbook() {
-  const [activeTab, setActiveTab] = useState<"shopping" | "dining" | "driving" | "safety">("shopping");
+  const [activeTab, setActiveTab] = useState<"shopping" | "dining" | "driving" | "safety" | "navigation">("shopping");
 
   return (
     <div className="space-y-6">
@@ -71,6 +74,18 @@ export default function TravelHandbook() {
         >
           <ShieldAlert className="w-4 h-4" />
           景點應變指南
+        </button>
+        <button
+          id="handbook-tab-btn-navigation"
+          onClick={() => setActiveTab("navigation")}
+          className={`flex items-center gap-2 py-2.5 px-4 rounded-xl text-xs sm:text-sm font-bold transition-all duration-200 ${
+            activeTab === "navigation"
+              ? "bg-indigo-600 text-white shadow-sm font-semibold"
+              : "bg-slate-50 text-slate-600 hover:bg-slate-100"
+          }`}
+        >
+          <Navigation className="w-4 h-4" />
+          車機導航清單
         </button>
       </div>
 
@@ -209,6 +224,61 @@ export default function TravelHandbook() {
                   <p className="text-xs sm:text-sm text-rose-950 bg-rose-50/30 p-3.5 rounded-xl border border-red-100/50 leading-relaxed font-light">
                     {item.content}
                   </p>
+                </div>
+              </motion.div>
+            ))}
+          </>
+        )}
+
+        {activeTab === "navigation" && (
+          <>
+            <div className="md:col-span-2 2xl:col-span-3 bg-emerald-50 border border-emerald-100 rounded-2xl p-5 text-xs sm:text-sm text-emerald-900 leading-relaxed">
+              <span className="font-bold block mb-1.5">車機目的地輸入要領</span>
+              餐廳、飯店、設施用「電話番号検索」最快；展望所與停車場（大観峰、御塩井、草千里、二の丸）的電話會導到事務所或協會，改輸入 mapcode（マップコード検索）。mapcode 末尾「*XX」是入口延伸碼，舊車機不支援時只輸入前面主碼即可。
+            </div>
+            {TRAVEL_GUIDE_INFO.navigation.map((item, idx) => (
+              <motion.div
+                initial={{ opacity: 0, y: 15 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.2, delay: idx * 0.03 }}
+                key={idx}
+                className="bg-white rounded-2xl border border-slate-100 p-6 flex flex-col hover:shadow-xs hover:border-indigo-200 transition-all group"
+              >
+                <div className="space-y-3 flex-1">
+                  <div className="flex items-center justify-between">
+                    <span className="text-xs font-bold text-emerald-800 bg-emerald-50 px-2.5 py-1 rounded-lg">
+                      {item.day}
+                    </span>
+                    <span className="p-2 bg-emerald-50 text-emerald-700 rounded-lg">
+                      <Navigation className="w-4 h-4" />
+                    </span>
+                  </div>
+
+                  <h3 className="text-sm sm:text-base font-bold text-slate-800 leading-tight">
+                    {item.name}
+                  </h3>
+
+                  <div className="space-y-2 pt-2 border-t border-dashed border-slate-100">
+                    {item.phone && (
+                      <a
+                        href={`tel:${item.phone}`}
+                        className="flex items-center gap-2 text-xs sm:text-sm font-mono font-bold text-indigo-700 hover:underline"
+                      >
+                        <Phone className="w-4 h-4 flex-shrink-0" />
+                        {item.phone}
+                      </a>
+                    )}
+                    {item.mapcode && (
+                      <div className="flex items-center gap-2 text-xs sm:text-sm">
+                        <MapPin className="w-4 h-4 flex-shrink-0 text-emerald-700" />
+                        <span className="font-mono font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded-md">
+                          {item.mapcode}
+                        </span>
+                      </div>
+                    )}
+                    <p className="text-xs text-slate-400">{item.address}</p>
+                    <p className="text-xs sm:text-sm text-slate-600 leading-relaxed">{item.note}</p>
+                  </div>
                 </div>
               </motion.div>
             ))}

@@ -565,6 +565,18 @@ export default function ItineraryView({ onOpenDiningPhrase }: ItineraryViewProps
                   </div>
                 )}
 
+                {selectedDay.supplyStops && (
+                  <div className="bg-white p-5 rounded-2xl border border-slate-100 shadow-xs space-y-2">
+                    <h3 className="text-sm font-bold text-slate-800 flex items-center gap-2 border-b border-slate-100 pb-2">
+                      <ShoppingBag className="w-4 h-4 text-emerald-600" />
+                      🛒 沿路補給：道路休息站與超市
+                    </h3>
+                    <p className="whitespace-pre-line text-xs text-slate-700 leading-relaxed bg-emerald-50/30 p-3.5 border border-emerald-100/30 rounded-xl font-medium">
+                      {selectedDay.supplyStops}
+                    </p>
+                  </div>
+                )}
+
               </div>
 
               {/* Day Time Schedule Blocks */}
